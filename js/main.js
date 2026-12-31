@@ -436,7 +436,6 @@
 
   const ribbon = document.querySelector(".service-ribbon");
   const ribbonTrack = ribbon && ribbon.querySelector(".ribbon-track");
-  const ribbonPause = ribbon && ribbon.querySelector(".ribbon-pause");
   if (ribbon && ribbonTrack && motion && "IntersectionObserver" in window) {
     const io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -444,17 +443,6 @@
       });
     }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
     io.observe(ribbon);
-  }
-  if (ribbon && ribbonPause) {
-    const pauseIcon = ribbonPause.querySelector(".ribbon-pause-icon");
-    const playIcon = ribbonPause.querySelector(".ribbon-play-icon");
-    ribbonPause.addEventListener("click", function () {
-      const paused = ribbon.classList.toggle("is-paused");
-      ribbonPause.setAttribute("aria-pressed", paused ? "true" : "false");
-      ribbonPause.setAttribute("aria-label", paused ? "Play service list" : "Pause service list");
-      if (pauseIcon) pauseIcon.hidden = paused;
-      if (playIcon) playIcon.hidden = !paused;
-    });
   }
 
   if (reduceMotion || !window.gsap) return;

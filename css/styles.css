@@ -740,7 +740,6 @@ input:focus, select:focus { border-color: var(--cyan-deep); background: var(--pa
   will-change: transform;
 }
 .motion .ribbon-track { animation: ribbon-slide 28s linear infinite; }
-.service-ribbon.is-paused .ribbon-track,
 .service-ribbon.is-offscreen .ribbon-track {
   animation-play-state: paused;
 }
@@ -769,26 +768,6 @@ input:focus, select:focus { border-color: var(--cyan-deep); background: var(--pa
   height: 1.7rem;
   flex: none;
 }
-.ribbon-pause {
-  position: absolute;
-  right: max(0.75rem, env(safe-area-inset-right));
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 1;
-  width: 44px;
-  height: 44px;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--charcoal);
-  color: var(--cyan);
-  cursor: pointer;
-  display: none;
-  place-items: center;
-}
-.motion .ribbon-pause { display: grid; }
-.ribbon-pause .ico { width: 0.95rem; height: 0.95rem; }
 @keyframes ribbon-slide {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
