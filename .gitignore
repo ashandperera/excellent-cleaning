@@ -1,0 +1,46 @@
+# OS junk
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+$RECYCLE.BIN/
+
+# Editor / IDE local
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Logs and temp
+*.log
+*.tmp
+*.temp
+*.bak
+.cache/
+
+# Python bytecode from local skill scripts
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Node (if tooling is added later)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# OS / archive leftovers
+*.zip
+*.7z
+*.rar
