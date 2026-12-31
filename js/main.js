@@ -218,23 +218,32 @@
   const header = document.querySelector(".site-header");
   let lastY = window.scrollY;
   let headerAway = false;
+  let hideAcc = 0;
+  let showAcc = 0;
+  const HEADER_PIN = 160;
+  const HEADER_HIDE_AFTER = 160;
+  const HEADER_SHOW_AFTER = 40;
 
   function syncHeader() {
     if (!header) return;
     const y = window.scrollY;
     const delta = y - lastY;
+    lastY = y;
     header.classList.toggle("is-scrolled", y > 12);
 
     const pin = document.body.classList.contains("menu-open");
-    if (pin || y < 72) {
+    if (pin || y < HEADER_PIN) {
+      hideAcc = 0;
+      showAcc = 0;
       headerAway = false;
-      lastY = y;
-    } else if (delta > 8) {
-      headerAway = true;
-      lastY = y;
-    } else if (delta < -8) {
-      headerAway = false;
-      lastY = y;
+    } else if (delta > 0) {
+      hideAcc += delta;
+      showAcc = 0;
+      if (hideAcc >= HEADER_HIDE_AFTER) headerAway = true;
+    } else if (delta < 0) {
+      showAcc -= delta;
+      hideAcc = 0;
+      if (showAcc >= HEADER_SHOW_AFTER) headerAway = false;
     }
 
     header.classList.toggle("is-hidden", headerAway);
