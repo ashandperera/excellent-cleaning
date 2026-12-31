@@ -34,6 +34,10 @@ Motion libraries are vendored locally: GSAP 3.15.1 with ScrollTrigger in `js/ven
 - Email: info@excellentcleaning.lk
 - Address: No. 214/1A, Mewella Road, Pethiyagoda, Kelaniya
 
+## Deploy on cPanel
+
+Git Version Control on the cPanel account `ceywedsl` copies this repo into `/home/ceywedsl/public_html/excellentcleaning.lk/` via `.cpanel.yml`, same pattern as SNL (`snl.ceyweds.lk`). The checked-out branch must be clean before Deploy.
+
 ## Photographs on the page
 
 Job photographs used on the landing page are cleaned copies in `assets/clean/`. Originals under `assets/work/` and `assets/ba/` stay on disk and may still carry marketing watermarks. The page should point at `assets/clean/` for sofas, carpets, chairs, mattresses, tiles, headlights, stairs, dining chairs, and car seats.
