@@ -275,6 +275,14 @@
     chatDock.classList.toggle("is-in", chatReady && !blocked);
     if (blocked) hideChatBubble();
   }
+  const demoCall = document.querySelector(".demo-call");
+  const findSection = document.getElementById("find");
+  function syncDemoCall() {
+    if (!demoCall || !findSection) return;
+    const blocked = document.body.classList.contains("modal-open") || document.body.classList.contains("menu-open");
+    const reached = findSection.getBoundingClientRect().top <= 120;
+    demoCall.classList.toggle("is-in", reached && !blocked);
+  }
   function startChatNudge() {
     if (!chatDock || !chatReady) return;
     if (document.body.classList.contains("modal-open") || document.body.classList.contains("menu-open")) return;
@@ -315,8 +323,11 @@
   }
   syncHeader();
   syncChatFab();
+  syncDemoCall();
   window.addEventListener("scroll", syncHeader, { passive: true });
   window.addEventListener("scroll", syncChatFab, { passive: true });
+  window.addEventListener("scroll", syncDemoCall, { passive: true });
+  window.addEventListener("resize", syncDemoCall);
   if (header) {
     header.addEventListener("focusin", function () {
       headerAway = false;
@@ -473,6 +484,7 @@
     lenis.on("scroll", function () {
       syncHeader();
       syncChatFab();
+      syncDemoCall();
       maybeOpenModal();
       if (window.ScrollTrigger) window.ScrollTrigger.update();
     });
