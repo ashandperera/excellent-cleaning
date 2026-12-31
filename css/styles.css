@@ -699,6 +699,73 @@ input:focus, select:focus { border-color: var(--cyan-deep); background: var(--pa
 .tick-list li { display: flex; gap: 0.55rem; align-items: flex-start; }
 .tick-list .ico { color: var(--cyan-deep); margin-top: 0.2rem; }
 
+.service-ribbon {
+  position: relative;
+  background: var(--cyan);
+  color: var(--cyan-ink);
+  overflow: hidden;
+  padding: 1.6rem 0;
+}
+.ribbon-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.motion .ribbon-track { animation: ribbon-slide 28s linear infinite; }
+.service-ribbon.is-paused .ribbon-track,
+.service-ribbon.is-offscreen .ribbon-track {
+  animation-play-state: paused;
+}
+.ribbon-list {
+  display: flex;
+  align-items: center;
+  flex: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+.ribbon-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0 1.1rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.45rem, 2.6vw, 2.25rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.ribbon-list .ico {
+  width: 1.7rem;
+  height: 1.7rem;
+  flex: none;
+}
+.ribbon-pause {
+  position: absolute;
+  right: max(0.75rem, env(safe-area-inset-right));
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--charcoal);
+  color: var(--cyan);
+  cursor: pointer;
+  display: none;
+  place-items: center;
+}
+.motion .ribbon-pause { display: grid; }
+.ribbon-pause .ico { width: 0.95rem; height: 0.95rem; }
+@keyframes ribbon-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
 .service-grid { display: grid; gap: 1.25rem; }
 .card {
   position: relative;
