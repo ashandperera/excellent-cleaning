@@ -11,6 +11,8 @@ $RECYCLE.BIN/
 *~
 .idea/
 .vscode/
+.claude/
+.cursor/
 *.sublime-project
 *.sublime-workspace
 
